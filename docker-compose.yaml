@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus-wm # wm -> windows monitoring
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    
+    volumes:
+      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yaml:ro,Z # Prometheus config - read only
+      - ./prometheus/targets:/etc/prometheus/targets:ro,Z # Prometheus targets - read only
+      - prometheus_data:/prometheus # Prometheus data - persistent storage
+    
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yaml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle" # Enable reload of configuration without restarting the container
+    
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana-wm
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    
+    environment: # Lab use only - change in production
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=admin
+    
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro,Z # Grafana provisioning - read only
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro,Z # Grafana dashboards - read only
+      - grafana_data:/var/lib/grafana # Grafana data - persistent storage
+    
+volumes:
+  prometheus_data:
+  grafana_data:
