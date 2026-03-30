@@ -130,7 +130,7 @@
             "pluginVersion": "11.0.0",
             "targets": [
                 {
-                    "expr": "100 * (1 - (windows_os_physical_memory_free_bytes{instance=~\"$host\"} / windows_cs_physical_memory_bytes{instance=~\"$host\"}))",
+                    "expr": "100 * (windows_memory_physical_free_bytes{instance=~\"$host\"} / windows_memory_physical_total_bytes{instance=~\"$host\"})",
                     "legendFormat": "{{instance}}",
                     "refId": "A"
                 }
