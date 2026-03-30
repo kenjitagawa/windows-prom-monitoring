@@ -1,7 +1,7 @@
 apiVersion: 1
 
 datasources:
-  - name: Prometheus ## Automatic configuration of Prometheus as the datasource for Grafana
+  - name: prometheus ## Automatic configuration of Prometheus as the datasource for Grafana
     type: prometheus
     access: proxy
     url: http://prometheus-wm:9090
