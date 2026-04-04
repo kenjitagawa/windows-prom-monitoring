@@ -1,6 +1,8 @@
 [
   {
-    "targets": ["10.0.100.110:9182"],
+    "targets": [
+      "10.0.100.110:9182"
+    ],
     "labels": {
       "host": "windows-homelab-01",
       "env": "homelab",
