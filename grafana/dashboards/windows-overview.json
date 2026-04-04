@@ -1,11 +1,23 @@
 {
     "annotations": {
-        "list": []
+        "list": [
+            {
+                "builtIn": 1,
+                "datasource": {
+                    "type": "grafana",
+                    "uid": "-- Grafana --"
+                },
+                "enable": true,
+                "hide": true,
+                "iconColor": "rgba(0, 211, 255, 1)",
+                "name": "Annotations & Alerts",
+                "type": "dashboard"
+            }
+        ]
     },
     "editable": true,
     "fiscalYearStartMonth": 0,
     "graphTooltip": 1,
-    "id": null,
     "links": [],
     "panels": [
         {
@@ -50,11 +62,13 @@
                 "x": 0,
                 "y": 0
             },
-            "id": 0,
+            "id": 8,
             "options": {
                 "colorMode": "background",
                 "graphMode": "none",
                 "justifyMode": "center",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
                 "reduceOptions": {
                     "calcs": [
                         "lastNotNull"
@@ -62,8 +76,11 @@
                     "fields": "",
                     "values": false
                 },
-                "textMode": "value"
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
             },
+            "pluginVersion": "12.4.2",
             "targets": [
                 {
                     "expr": "up{job=\"windows\",instance=~\"$host\"}",
@@ -92,7 +109,7 @@
                         "steps": [
                             {
                                 "color": "green",
-                                "value": null
+                                "value": 0
                             },
                             {
                                 "color": "orange",
@@ -111,11 +128,13 @@
             "gridPos": {
                 "h": 8,
                 "w": 6,
-                "x": 0,
+                "x": 6,
                 "y": 0
             },
-            "id": 1,
+            "id": 3,
             "options": {
+                "minVizHeight": 75,
+                "minVizWidth": 75,
                 "orientation": "auto",
                 "reduceOptions": {
                     "calcs": [
@@ -125,9 +144,10 @@
                     "values": false
                 },
                 "showThresholdLabels": false,
-                "showThresholdMarkers": true
+                "showThresholdMarkers": true,
+                "sizing": "auto"
             },
-            "pluginVersion": "11.0.0",
+            "pluginVersion": "12.4.2",
             "targets": [
                 {
                     "expr": "100 - (avg by (instance) (rate(windows_cpu_time_total{instance=~\"$host\",mode=\"idle\"}[5m])) * 100)",
@@ -135,7 +155,7 @@
                     "refId": "A"
                 }
             ],
-            "title": "CPU Usage",
+            "title": "CPU Usage (%)",
             "type": "gauge"
         },
         {
@@ -157,7 +177,7 @@
                         "steps": [
                             {
                                 "color": "green",
-                                "value": null
+                                "value": 0
                             },
                             {
                                 "color": "orange",
@@ -176,11 +196,13 @@
             "gridPos": {
                 "h": 8,
                 "w": 6,
-                "x": 6,
+                "x": 12,
                 "y": 0
             },
             "id": 2,
             "options": {
+                "minVizHeight": 75,
+                "minVizWidth": 75,
                 "orientation": "auto",
                 "reduceOptions": {
                     "calcs": [
@@ -190,9 +212,10 @@
                     "values": false
                 },
                 "showThresholdLabels": false,
-                "showThresholdMarkers": true
+                "showThresholdMarkers": true,
+                "sizing": "auto"
             },
-            "pluginVersion": "11.0.0",
+            "pluginVersion": "12.4.2",
             "targets": [
                 {
                     "expr": "100 * (1 - (windows_memory_physical_free_bytes{instance=~\"$host\"} / windows_memory_physical_total_bytes{instance=~\"$host\"}))",
@@ -200,7 +223,7 @@
                     "refId": "A"
                 }
             ],
-            "title": "Memory Usage",
+            "title": "Memory Usage (%)",
             "type": "gauge"
         },
         {
@@ -212,22 +235,36 @@
                 "defaults": {
                     "decimals": 0,
                     "mappings": [],
-                    "unit": "s"
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": 0
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "short"
                 },
                 "overrides": []
             },
             "gridPos": {
-                "h": 8,
+                "h": 4,
                 "w": 6,
-                "x": 12,
+                "x": 18,
                 "y": 0
             },
-            "id": 3,
+            "id": 4,
             "options": {
                 "colorMode": "value",
-                "graphMode": "area",
+                "graphMode": "none",
                 "justifyMode": "center",
                 "orientation": "auto",
+                "percentChangeColorMode": "standard",
                 "reduceOptions": {
                     "calcs": [
                         "lastNotNull"
@@ -235,17 +272,19 @@
                     "fields": "",
                     "values": false
                 },
-                "textMode": "value"
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
             },
-            "pluginVersion": "11.0.0",
+            "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "time() - windows_system_boot_time_timestamp{instance=~\"$host\"}",
+                    "expr": "count by (instance) (windows_process_info{instance=~\"$host\"})",
                     "legendFormat": "{{instance}}",
                     "refId": "A"
                 }
             ],
-            "title": "System Uptime",
+            "title": "Processes",
             "type": "stat"
         },
         {
@@ -257,22 +296,36 @@
                 "defaults": {
                     "decimals": 0,
                     "mappings": [],
-                    "unit": "short"
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": 0
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "s"
                 },
                 "overrides": []
             },
             "gridPos": {
-                "h": 8,
+                "h": 4,
                 "w": 6,
                 "x": 18,
-                "y": 0
+                "y": 4
             },
-            "id": 4,
+            "id": 1,
             "options": {
                 "colorMode": "value",
                 "graphMode": "area",
                 "justifyMode": "center",
                 "orientation": "auto",
+                "percentChangeColorMode": "standard",
                 "reduceOptions": {
                     "calcs": [
                         "lastNotNull"
@@ -280,17 +333,19 @@
                     "fields": "",
                     "values": false
                 },
-                "textMode": "value"
+                "showPercentChange": false,
+                "textMode": "value",
+                "wideLayout": true
             },
-            "pluginVersion": "11.0.0",
+            "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "sum by (instance) (windows_process_info{instance=~\"$host\"})",
+                    "expr": "time() - windows_system_boot_time_timestamp{instance=~\"$host\"}",
                     "legendFormat": "{{instance}}",
                     "refId": "A"
                 }
             ],
-            "title": "Process Count",
+            "title": "Uptime",
             "type": "stat"
         },
         {
@@ -303,9 +358,56 @@
                     "color": {
                         "mode": "palette-classic"
                     },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "barWidthFactor": 0.6,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "showValues": false,
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
                     "decimals": 1,
                     "mappings": [],
-                    "unit": "Bps"
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": 0
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "bps"
                 },
                 "overrides": []
             },
@@ -318,28 +420,31 @@
             "id": 5,
             "options": {
                 "legend": {
+                    "calcs": [],
                     "displayMode": "list",
                     "placement": "bottom",
                     "showLegend": true
                 },
                 "tooltip": {
-                    "mode": "multi"
+                    "hideZeros": false,
+                    "mode": "multi",
+                    "sort": "none"
                 }
             },
-            "pluginVersion": "11.0.0",
+            "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "sum by (instance) (rate(windows_net_bytes_received_total{instance=~\"$host\"}[5m]))",
+                    "expr": "sum by (instance) (rate(windows_net_bytes_received_total{instance=~\"$host\",nic!~\"Loopback.*\"}[5m]))",
                     "legendFormat": "{{instance}} recv",
                     "refId": "A"
                 },
                 {
-                    "expr": "sum by (instance) (rate(windows_net_bytes_sent_total{instance=~\"$host\"}[5m]))",
+                    "expr": "sum by (instance) (rate(windows_net_bytes_sent_total{instance=~\"$host\",nic!~\"Loopback.*\"}[5m]))",
                     "legendFormat": "{{instance}} sent",
                     "refId": "B"
                 }
             ],
-            "title": "Network Throughput",
+            "title": "Network Throughput (bits/sec)",
             "type": "timeseries"
         },
         {
@@ -352,9 +457,56 @@
                     "color": {
                         "mode": "palette-classic"
                     },
+                    "custom": {
+                        "axisBorderShow": false,
+                        "axisCenteredZero": false,
+                        "axisColorMode": "text",
+                        "axisLabel": "",
+                        "axisPlacement": "auto",
+                        "barAlignment": 0,
+                        "barWidthFactor": 0.6,
+                        "drawStyle": "line",
+                        "fillOpacity": 0,
+                        "gradientMode": "none",
+                        "hideFrom": {
+                            "legend": false,
+                            "tooltip": false,
+                            "viz": false
+                        },
+                        "insertNulls": false,
+                        "lineInterpolation": "linear",
+                        "lineWidth": 1,
+                        "pointSize": 5,
+                        "scaleDistribution": {
+                            "type": "linear"
+                        },
+                        "showPoints": "auto",
+                        "showValues": false,
+                        "spanNulls": false,
+                        "stacking": {
+                            "group": "A",
+                            "mode": "none"
+                        },
+                        "thresholdsStyle": {
+                            "mode": "off"
+                        }
+                    },
                     "decimals": 1,
                     "mappings": [],
-                    "unit": "Bps"
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": 0
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "bps"
                 },
                 "overrides": []
             },
@@ -367,28 +519,31 @@
             "id": 6,
             "options": {
                 "legend": {
+                    "calcs": [],
                     "displayMode": "list",
                     "placement": "bottom",
                     "showLegend": true
                 },
                 "tooltip": {
-                    "mode": "multi"
+                    "hideZeros": false,
+                    "mode": "multi",
+                    "sort": "none"
                 }
             },
-            "pluginVersion": "11.0.0",
+            "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "sum by (instance) (rate(windows_physical_disk_read_bytes_total{instance=~\"$host\"}[5m]))",
+                    "expr": "sum by (instance) (rate(windows_physical_disk_read_bytes_total{instance=~\"$host\",disk!=\"_Total\"}[5m]))",
                     "legendFormat": "{{instance}} read",
                     "refId": "A"
                 },
                 {
-                    "expr": "sum by (instance) (rate(windows_physical_disk_write_bytes_total{instance=~\"$host\"}[5m]))",
+                    "expr": "sum by (instance) (rate(windows_physical_disk_write_bytes_total{instance=~\"$host\",disk!=\"_Total\"}[5m]))",
                     "legendFormat": "{{instance}} write",
                     "refId": "B"
                 }
             ],
-            "title": "Disk I/O",
+            "title": "Disk I/O (bits/sec)",
             "type": "timeseries"
         },
         {
@@ -410,7 +565,7 @@
                         "steps": [
                             {
                                 "color": "green",
-                                "value": null
+                                "value": 0
                             },
                             {
                                 "color": "orange",
@@ -435,6 +590,13 @@
             "id": 7,
             "options": {
                 "displayMode": "gradient",
+                "legend": {
+                    "calcs": [],
+                    "displayMode": "list",
+                    "placement": "bottom",
+                    "showLegend": false
+                },
+                "maxVizHeight": 300,
                 "minVizHeight": 10,
                 "minVizWidth": 0,
                 "namePlacement": "auto",
@@ -450,21 +612,21 @@
                 "sizing": "auto",
                 "valueMode": "color"
             },
-            "pluginVersion": "11.0.0",
+            "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "100 * (1 - (windows_logical_disk_free_bytes{instance=~\"$host\",volume!~\"HarddiskVolume.*|\"} / windows_logical_disk_size_bytes{instance=~\"$host\",volume!~\"HarddiskVolume.*|\"}))",
+                    "expr": "sort_desc(100 * (1 - (windows_logical_disk_free_bytes{instance=~\"$host\",volume!~\"HarddiskVolume.*\"} / windows_logical_disk_size_bytes{instance=~\"$host\",volume!~\"HarddiskVolume.*\"})))",
                     "legendFormat": "{{instance}} {{volume}}",
                     "refId": "A"
                 }
             ],
-            "title": "Disk Usage by Volume",
+            "title": "Disk Usage by Volume (%)",
             "type": "bargauge"
         }
     ],
-    "refresh": "10s",
-    "schemaVersion": 39,
-    "style": "dark",
+    "preload": false,
+    "refresh": "30s",
+    "schemaVersion": 42,
     "tags": [
         "windows",
         "prometheus",
@@ -475,42 +637,39 @@
         "list": [
             {
                 "current": {
-                    "selected": false,
-                    "text": ".*",
-                    "value": ".*"
+                    "text": "10.0.100.110:9182",
+                    "value": "10.0.100.110:9182"
                 },
                 "datasource": {
                     "type": "prometheus",
                     "uid": "prometheus"
                 },
-                "definition": "label_values(windows_cpu_time_total, instance)",
-                "hide": 0,
+                "definition": "label_values(up{job=\"windows\"}, instance)",
                 "includeAll": false,
                 "label": "Host",
-                "multi": false,
                 "name": "host",
                 "options": [],
                 "query": {
                     "qryType": 1,
-                    "query": "label_values(windows_cpu_time_total, instance)",
+                    "query": "label_values(up{job=\"windows\"}, instance)",
                     "refId": "PrometheusVariableQueryEditor-VariableQuery"
                 },
                 "refresh": 1,
                 "regex": "",
-                "skipUrlSync": false,
+                "regexApplyTo": "value",
                 "sort": 1,
                 "type": "query"
             }
         ]
     },
     "time": {
-        "from": "now-1h",
-        "to": "now"
+        "from": "2026-04-04T21:55:26.099Z",
+        "to": "2026-04-04T22:21:49.605Z"
     },
     "timepicker": {},
-    "timezone": "",
+    "timezone": "browser",
     "title": "Windows Overview",
     "uid": "windows-overview",
-    "version": 1,
+    "version": 10,
     "weekStart": ""
 }
