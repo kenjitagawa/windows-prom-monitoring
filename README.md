@@ -1,14 +1,22 @@
-# Windows Prometheus Monitoring
+# Windows Monitoring Stack (Prometheus + Grafana)
 
-A reusable Windows monitoring stack built with Prometheus, Grafana, Docker Compose, and windows_exporter.
+A production-inspired Windows monitoring stack built using Prometheus, Grafana, Docker, and windows_exporter.
+
+This project demonstrates how to build a reusable observability system for Windows environments, designed to scale from local development to homelab and Kubernetes deployments (changes required).
+
+## Goals
+- Monitor Windows systems using open-source tooling
+- Build reusable, version-controlled dashboards
+- Implement dynamic service discovery
+- Simulate real-world DevOps monitoring practices
 
 ## Features
-
 - Prometheus scraping Windows hosts via windows_exporter
-- Grafana dashboards provisioned from source control
-- File-based target discovery for easy host management
-- Docker Compose local environment for fast iteration
-- Designed to be portable into homelab or Kubernetes environments later
+- File-based service discovery (file_sd_configs)
+- Pre-provisioned Grafana dashboards (JSON)
+- Fully containerized with Docker Compose
+- Config-driven (no manual UI setup required)
+- Designed for future Kubernetes migration
 
 ## Stack
 
@@ -19,31 +27,53 @@ A reusable Windows monitoring stack built with Prometheus, Grafana, Docker Compo
 
 ## Getting started
 
-### 1. Start windows_exporter on a Windows machine
-Make sure the exporter is reachable on port `9182`.
 
-### 2. Update the target list
+### 1. Install windows_exporter on a Windows machine
+
+Ensure the exporter is running and accessible:
+
+```sh
+http://<host>:9182/metrics
+```
+
+### 2. Configure targets
+
 Edit:
 
-`prometheus/targets/windows.json`
+```sh
+prometheus/targets/windows.json
+```
 
-and set the correct Windows host IP.
+Example:
 
-### 3. Start the stack
+```json
+[
+  {
+    "targets": ["10.0.100.110:9182"],
+    "labels": {
+      "job": "windows"
+    }
+  }
+]
+```
 
-```bash
+### 3. Start the monitoring stack
+```sh
 docker compose up -d
 ```
 
-### 4. Access the services
+### 4. Access services
 
-- Prometheus: http://localhost:9090
-- Grafana: http://localhost:3000
+| Service | URL |
+| --- | --- |
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3000 |
 
-Default Grafana credentials:
+Grafana credentials:
 
-- user: admin
-- password: admin
+| User | Password |
+| --- | --- |
+| admin | admin |
 
 ### 5. Next steps
 
@@ -51,6 +81,40 @@ Default Grafana credentials:
 - Add alerts
 - Add multiple Windows hosts
 - Export/import dashboards for homelab use
+
+
+## Dashboard Overview
+
+The default dashboard provides:
+
+- Exporter health (UP/DOWN)
+- CPU usage
+- Memory usage
+- System uptime
+- Process count
+- Network throughput
+- Disk I/O
+- Disk usage per volume
+
+
+
+## Project Structure
+```sh
+.
+├── docker-compose.yml
+├── prometheus/
+│   ├── prometheus.yml
+│   └── targets/
+│       └── windows.json
+└── grafana/
+    ├── dashboards/
+    │   └── windows-overview.json
+    └── provisioning/
+        ├── datasources/
+        │   └── prometheus.yml
+        └── dashboards/
+            └── dashboards.yml
+```
 
 # Resources:
 
