@@ -434,12 +434,12 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "sum by (instance) (rate(windows_net_bytes_received_total{instance=~\"$host\",nic!~\"Loopback.*\"}[5m]))",
+                    "expr": "sum by (instance) (rate(windows_net_bytes_received_total{instance=~\"$host\",nic!~\"Loopback.*\"}[5m])) * 8",
                     "legendFormat": "{{instance}} recv",
                     "refId": "A"
                 },
                 {
-                    "expr": "sum by (instance) (rate(windows_net_bytes_sent_total{instance=~\"$host\",nic!~\"Loopback.*\"}[5m]))",
+                    "expr": "sum by (instance) (rate(windows_net_bytes_sent_total{instance=~\"$host\",nic!~\"Loopback.*\"}[5m])) * 8",
                     "legendFormat": "{{instance}} sent",
                     "refId": "B"
                 }
@@ -506,7 +506,7 @@
                             }
                         ]
                     },
-                    "unit": "bps"
+                    "unit": "Bps"
                 },
                 "overrides": []
             },
@@ -543,7 +543,7 @@
                     "refId": "B"
                 }
             ],
-            "title": "Disk I/O (bits/sec)",
+            "title": "Disk I/O (Bytes/sec)",
             "type": "timeseries"
         },
         {
