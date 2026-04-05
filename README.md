@@ -101,9 +101,9 @@ The default dashboard provides:
 ## Project Structure
 ```sh
 .
-├── docker-compose.yml
+├── docker-compose.yaml
 ├── prometheus/
-│   ├── prometheus.yml
+│   ├── prometheus.yaml
 │   └── targets/
 │       └── windows.json
 └── grafana/
@@ -111,9 +111,9 @@ The default dashboard provides:
     │   └── windows-overview.json
     └── provisioning/
         ├── datasources/
-        │   └── prometheus.yml
+        │   └── prometheus.yaml
         └── dashboards/
-            └── dashboards.yml
+            └── dashboards.yaml
 ```
 
 # Resources:
