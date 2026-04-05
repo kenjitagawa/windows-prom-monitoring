@@ -2,7 +2,7 @@
 
 A production-inspired Windows monitoring stack built using Prometheus, Grafana, Docker, and windows_exporter.
 
-This project demonstrates how to build a reusable observability system for Windows environments, designed to scale from local development to homelab and Kubernetes deployments (changes required).
+This project demonstrates how to build a reusable observability system for Windows environments, designed to scale from local development to homelab and Kubernetes deployments.
 
 ## Goals
 - Monitor Windows systems using open-source tooling
