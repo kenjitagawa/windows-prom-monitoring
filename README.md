@@ -51,7 +51,7 @@ Example:
   {
     "targets": ["10.0.100.110:9182"],
     "labels": {
-      "job": "windows"
+      "env": "homelab"
     }
   }
 ]
