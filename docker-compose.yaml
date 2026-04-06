@@ -1,5 +1,9 @@
 version: "3.9"
 
+## The Z flag is used to tell Docker to run the container in a way that is compatible with SELinux.
+## Currently, I am running on Fedora Linux, which uses SELinux by default. 
+## If you are not running on Fedora Linux, you may not need the Z flag.
+
 services:
   prometheus:
     image: prom/prometheus:latest
@@ -12,6 +16,7 @@ services:
       - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yaml:ro,Z # Prometheus config - read only
       - ./prometheus/targets:/etc/prometheus/targets:ro,Z # Prometheus targets - read only
       - prometheus_data:/prometheus # Prometheus data - persistent storage
+      - ./prometheus/rules:/etc/prometheus/rules:ro,Z # Prometheus rules - read only
     
     command:
       - "--config.file=/etc/prometheus/prometheus.yaml"
@@ -34,6 +39,22 @@ services:
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro,Z # Grafana dashboards - read only
       - grafana_data:/var/lib/grafana # Grafana data - persistent storage
     
+  alertmanager:
+    image: prom/alertmanager:latest
+    container_name: alertmanager-wm
+    restart: unless-stopped
+    ports:
+      - "9093:9093"
+    volumes:
+      - ./alertmanager/alertmanager.yaml:/etc/alertmanager/alertmanager.yaml:ro,Z # Alertmanager config - read only
+      - alertmanager_data:/alertmanager # Alertmanager data - persistent storage
+    
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yaml"
+      - "--storage.path=/alertmanager"
+      - "--web.listen-address=:9093"
+
 volumes:
   prometheus_data:
   grafana_data:
+  alertmanager_data:

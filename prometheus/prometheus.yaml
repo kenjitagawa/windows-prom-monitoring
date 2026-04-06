@@ -13,3 +13,11 @@ scrape_configs:
       - files:
           - '/etc/prometheus/targets/windows.json'
     
+rule_files:
+  - "/etc/prometheus/rules/windows-alerts.yaml"
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager-wm:9093
