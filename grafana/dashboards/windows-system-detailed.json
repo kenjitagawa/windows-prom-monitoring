@@ -101,7 +101,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "up{job=\"windows\",instance=~\"$host\"}",
+          "expr": "up{job=\"windows\",instance=~\"$host\", env=~\"$env\"}",
           "instant": true,
           "legendFormat": "__auto",
           "range": false,
@@ -165,7 +165,7 @@
         {
           "editorMode": "code",
           "exemplar": false,
-          "expr": "time() - windows_system_boot_time_timestamp{instance=~\"$host\"}",
+          "expr": "time() - windows_system_boot_time_timestamp{instance=~\"$host\", env=~\"$env\"}",
           "instant": true,
           "legendFormat": "__auto",
           "range": false,
@@ -228,7 +228,7 @@
         {
           "editorMode": "code",
           "exemplar": false,
-          "expr": "count by (instance) (windows_process_info{instance=~\"$host\"})",
+          "expr": "count by (instance) (windows_process_info{instance=~\"$host\", env=~\"$env\"})",
           "instant": true,
           "interval": "",
           "legendFormat": "__auto",
@@ -304,7 +304,7 @@
         {
           "editorMode": "code",
           "exemplar": false,
-          "expr": "100 * (\n  1 - (\n    windows_memory_physical_free_bytes{instance=~\"$host\"} /\n    windows_memory_physical_total_bytes{instance=~\"$host\"}\n  )\n)",
+          "expr": "100 * (\n  1 - (\n    windows_memory_physical_free_bytes{instance=~\"$host\", env=~\"$env\"} /\n    windows_memory_physical_total_bytes{instance=~\"$host\", env=~\"$env\"}\n  )\n)",
           "instant": true,
           "legendFormat": "__auto",
           "range": false,
@@ -407,7 +407,7 @@
         {
           "editorMode": "code",
           "exemplar": false,
-          "expr": "100 - (\n  avg by (instance) (\n    rate(windows_cpu_time_total{instance=~\"$host\", mode=\"idle\"}[5m])\n  ) * 100\n)",
+          "expr": "100 - (\n  avg by (instance) (\n    rate(windows_cpu_time_total{instance=~\"$host\", env=~\"$env\", mode=\"idle\"}[5m])\n  ) * 100\n)",
           "interval": "",
           "legendFormat": "__auto",
           "range": true,
@@ -501,7 +501,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "100 - (\n  avg by (instance, core) (\n    rate(windows_cpu_time_total{instance=~\"$host\", mode=\"idle\", core!=\"_Total\"}[5m])\n  ) * 100\n)",
+          "expr": "100 - (\n  avg by (instance, core) (\n    rate(windows_cpu_time_total{instance=~\"$host\", env=~\"$env\", mode=\"idle\", core!=\"_Total\"}[5m])\n  ) * 100\n)",
           "legendFormat": "Core {{ core }}",
           "range": true,
           "refId": "A"
@@ -606,7 +606,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "windows_memory_physical_total_bytes{instance=~\"$host\"}\n- windows_memory_physical_free_bytes{instance=~\"$host\"}",
+          "expr": "windows_memory_physical_total_bytes{instance=~\"$host\", env=~\"$env\"}\n- windows_memory_physical_free_bytes{instance=~\"$host\", env=~\"$env\"}",
           "legendFormat": "Used",
           "range": true,
           "refId": "A"
@@ -617,7 +617,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "windows_memory_physical_free_bytes{instance=~\"$host\"}",
+          "expr": "windows_memory_physical_free_bytes{instance=~\"$host\", env=~\"$env\"}",
           "instant": false,
           "legendFormat": "Free",
           "range": true,
@@ -699,7 +699,7 @@
         {
           "editorMode": "code",
           "exemplar": false,
-          "expr": "windows_memory_physical_total_bytes{instance=~\"$host\"}",
+          "expr": "windows_memory_physical_total_bytes{instance=~\"$host\", env=~\"$env\"}",
           "instant": true,
           "legendFormat": "Total",
           "range": false,
@@ -712,7 +712,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "windows_memory_physical_free_bytes{instance=~\"$host\"}",
+          "expr": "windows_memory_physical_free_bytes{instance=~\"$host\", env=~\"$env\"}",
           "instant": true,
           "legendFormat": "Free",
           "range": false,
@@ -725,7 +725,7 @@
           },
           "editorMode": "code",
           "exemplar": false,
-          "expr": "windows_memory_physical_total_bytes{instance=~\"$host\"}\n- windows_memory_physical_free_bytes{instance=~\"$host\"}",
+          "expr": "windows_memory_physical_total_bytes{instance=~\"$host\", env=~\"$env\"}\n- windows_memory_physical_free_bytes{instance=~\"$host\", env=~\"$env\"}",
           "instant": true,
           "legendFormat": "Used",
           "range": false,
@@ -824,7 +824,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum by (instance) (\n  rate(windows_net_bytes_received_total{instance=~\"$host\"}[5m])\n) * 8",
+          "expr": "sum by (instance) (\n  rate(windows_net_bytes_received_total{instance=~\"$host\", env=~\"$env\"}[5m])\n) * 8",
           "legendFormat": "Inbound",
           "range": true,
           "refId": "A"
@@ -835,7 +835,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (instance) (\n  rate(windows_net_bytes_sent_total{instance=~\"$host\"}[5m])\n) * 8",
+          "expr": "sum by (instance) (\n  rate(windows_net_bytes_sent_total{instance=~\"$host\", env=~\"$env\"}[5m])\n) * 8",
           "instant": false,
           "legendFormat": "Outbound",
           "range": true,
@@ -927,7 +927,7 @@
       "targets": [
         {
           "editorMode": "code",
-          "expr": "sum by (instance) (\n  rate(windows_physical_disk_read_bytes_total{instance=~\"$host\"}[5m])\n)",
+          "expr": "sum by (instance) (\n  rate(windows_physical_disk_read_bytes_total{instance=~\"$host\", env=~\"$env\"}[5m])\n)",
           "legendFormat": "Disk Read",
           "range": true,
           "refId": "A"
@@ -938,7 +938,7 @@
             "uid": "prometheus"
           },
           "editorMode": "code",
-          "expr": "sum by (instance) (\n  rate(windows_physical_disk_write_bytes_total{instance=~\"$host\"}[5m])\n)",
+          "expr": "sum by (instance) (\n  rate(windows_physical_disk_write_bytes_total{instance=~\"$host\", env=~\"$env\"}[5m])\n)",
           "instant": false,
           "legendFormat": "Disk Write",
           "range": true,
@@ -979,6 +979,26 @@
         "regex": "",
         "regexApplyTo": "value",
         "sort": 1,
+        "type": "query"
+      },
+      {
+        "allowCustomValue": false,
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(up{job=\"windows\"}, env)",
+        "includeAll": false,
+        "name": "env",
+        "options": [],
+        "query": {
+          "qryType": 5,
+          "query": "label_values(up{job=\"windows\"}, env)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "regexApplyTo": "value",
         "type": "query"
       }
     ]

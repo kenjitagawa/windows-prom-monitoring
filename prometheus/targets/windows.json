@@ -9,5 +9,16 @@
       "os": "windows",
       "role": "server"
     }
+  },
+  {
+    "targets": [
+      "10.0.100.110:9182"
+    ],
+    "labels": {
+      "host": "windows-prod-01",
+      "env": "production",
+      "os": "windows",
+      "role": "server"
+    }
   }
 ]

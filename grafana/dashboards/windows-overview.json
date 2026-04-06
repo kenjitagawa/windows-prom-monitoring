@@ -80,7 +80,7 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "up{job=\"windows\",instance=~\"$host\"}",
+                    "expr": "up{job=\"windows\",instance=~\"$host\", env=~\"$env\"}",
                     "refId": "A"
                 }
             ],
@@ -147,7 +147,7 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "100 - (avg by (instance) (rate(windows_cpu_time_total{instance=~\"$host\",mode=\"idle\"}[5m])) * 100)",
+                    "expr": "100 - (avg by (instance) (rate(windows_cpu_time_total{instance=~\"$host\", env=~\"$env\",mode=\"idle\"}[5m])) * 100)",
                     "legendFormat": "{{instance}}",
                     "refId": "A"
                 }
@@ -215,7 +215,7 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "100 * (1 - (windows_memory_physical_free_bytes{instance=~\"$host\"} / windows_memory_physical_total_bytes{instance=~\"$host\"}))",
+                    "expr": "100 * (1 - (windows_memory_physical_free_bytes{instance=~\"$host\", env=~\"$env\"} / windows_memory_physical_total_bytes{instance=~\"$host\", env=~\"$env\"}))",
                     "legendFormat": "{{instance}}",
                     "refId": "A"
                 }
@@ -276,7 +276,7 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "count by (instance) (windows_process_info{instance=~\"$host\"})",
+                    "expr": "count by (instance) (windows_process_info{instance=~\"$host\", env=~\"$env\"})",
                     "legendFormat": "{{instance}}",
                     "refId": "A"
                 }
@@ -321,7 +321,7 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "time() - windows_system_boot_time_timestamp{instance=~\"$host\"}",
+                    "expr": "time() - windows_system_boot_time_timestamp{instance=~\"$host\", env=~\"$env\"}",
                     "legendFormat": "{{instance}}",
                     "refId": "A",
                     "range": false,
@@ -417,12 +417,12 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "sum by (instance) (rate(windows_net_bytes_received_total{instance=~\"$host\",nic!~\"Loopback.*\"}[5m])) * 8",
+                    "expr": "sum by (instance) (rate(windows_net_bytes_received_total{instance=~\"$host\", env=~\"$env\",nic!~\"Loopback.*\"}[5m])) * 8",
                     "legendFormat": "{{instance}} recv",
                     "refId": "A"
                 },
                 {
-                    "expr": "sum by (instance) (rate(windows_net_bytes_sent_total{instance=~\"$host\",nic!~\"Loopback.*\"}[5m])) * 8",
+                    "expr": "sum by (instance) (rate(windows_net_bytes_sent_total{instance=~\"$host\", env=~\"$env\",nic!~\"Loopback.*\"}[5m])) * 8",
                     "legendFormat": "{{instance}} sent",
                     "refId": "B"
                 }
@@ -516,12 +516,12 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "sum by (instance) (rate(windows_physical_disk_read_bytes_total{instance=~\"$host\",disk!=\"_Total\"}[5m]))",
+                    "expr": "sum by (instance) (rate(windows_physical_disk_read_bytes_total{instance=~\"$host\", env=~\"$env\",disk!=\"_Total\"}[5m]))",
                     "legendFormat": "{{instance}} read",
                     "refId": "A"
                 },
                 {
-                    "expr": "sum by (instance) (rate(windows_physical_disk_write_bytes_total{instance=~\"$host\",disk!=\"_Total\"}[5m]))",
+                    "expr": "sum by (instance) (rate(windows_physical_disk_write_bytes_total{instance=~\"$host\", env=~\"$env\",disk!=\"_Total\"}[5m]))",
                     "legendFormat": "{{instance}} write",
                     "refId": "B"
                 }
@@ -598,7 +598,7 @@
             "pluginVersion": "12.4.2",
             "targets": [
                 {
-                    "expr": "sort_desc(100 * (1 - (windows_logical_disk_free_bytes{instance=~\"$host\",volume!~\"HarddiskVolume.*\"} / windows_logical_disk_size_bytes{instance=~\"$host\",volume!~\"HarddiskVolume.*\"})))",
+                    "expr": "sort_desc(100 * (1 - (windows_logical_disk_free_bytes{instance=~\"$host\", env=~\"$env\",volume!~\"HarddiskVolume.*\"} / windows_logical_disk_size_bytes{instance=~\"$host\", env=~\"$env\",volume!~\"HarddiskVolume.*\"})))",
                     "legendFormat": "{{instance}} {{volume}}",
                     "refId": "A"
                 }
@@ -641,6 +641,30 @@
                 "regex": "",
                 "regexApplyTo": "value",
                 "sort": 1,
+                "type": "query"
+            },
+            {
+                "allowCustomValue": false,
+                "current": {
+                    "text": "All",
+                    "value": "$__all"
+                },
+                "datasource": {
+                    "type": "prometheus",
+                    "uid": "prometheus"
+                },
+                "definition": "label_values(up{job=\"windows\"}, env)",
+                "includeAll": false,
+                "name": "env",
+                "options": [],
+                "query": {
+                    "qryType": 5,
+                    "query": "label_values(up{job=\"windows\"}, env)",
+                    "refId": "PrometheusVariableQueryEditor-VariableQuery"
+                },
+                "refresh": 1,
+                "regex": "",
+                "regexApplyTo": "value",
                 "type": "query"
             }
         ]
