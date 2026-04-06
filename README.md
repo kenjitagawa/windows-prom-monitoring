@@ -89,6 +89,13 @@ Grafana credentials:
 - Add multiple Windows hosts
 - Export/import dashboards for homelab use
 
+## Secrets
+
+This project uses inline values for local testing only.
+
+Do not commit real credentials.
+In production, use Docker secrets or a secret manager and the `smtp_auth_password_file` configuration.
+
 ## Alerting Overview
 
 ```mermaid
