@@ -1,18 +1,23 @@
-# Windows Monitoring Stack (Prometheus + Grafana)
+# Windows Monitoring Stack (Prometheus + Grafana + Alertmanager)
 
-A production-inspired Windows monitoring stack built using Prometheus, Grafana, Docker, and windows_exporter.
+A production-inspired Windows monitoring stack built using Prometheus, Grafana, Alertmanager, Docker, and windows_exporter.
 
 This project demonstrates how to build a reusable observability system for Windows environments, designed to scale from local development to homelab and Kubernetes deployments.
 
 ## Goals
+
 - Monitor Windows systems using open-source tooling
 - Build reusable, version-controlled dashboards
 - Implement dynamic service discovery
+- Implement alerting and routing
 - Simulate real-world DevOps monitoring practices
 
 ## Features
+
 - Prometheus scraping Windows hosts via windows_exporter
 - File-based service discovery (file_sd_configs)
+- Alerting with Prometheus rule files
+- Alert routing via Alertmanager
 - Pre-provisioned Grafana dashboards (JSON)
 - Fully containerized with Docker Compose
 - Config-driven (no manual UI setup required)
@@ -22,6 +27,7 @@ This project demonstrates how to build a reusable observability system for Windo
 
 - Prometheus
 - Grafana
+- Alertmanager
 - windows_exporter
 - Docker Compose
 
@@ -68,6 +74,7 @@ docker compose up -d
 | --- | --- |
 | Prometheus | http://localhost:9090 |
 | Grafana | http://localhost:3000 |
+| Alertmanager | http://localhost:9093 |
 
 Grafana credentials:
 
@@ -81,6 +88,87 @@ Grafana credentials:
 - Add alerts
 - Add multiple Windows hosts
 - Export/import dashboards for homelab use
+
+## Secrets
+
+This project uses inline values for local testing only.
+
+Do not commit real credentials.
+In production, use Docker secrets or a secret manager and the `smtp_auth_password_file` configuration.
+
+## Alerting Overview
+
+```mermaid
+TODO
+```
+
+### Prometheus Alerts
+
+Alerts are defined using rule files:
+
+```sh
+prometheus/rules/
+```
+
+These are loaded via:
+
+```sh
+rule_files:
+  - "/etc/prometheus/rules/*.yaml"
+```
+
+Example alert:
+
+```
+groups:
+  - name: test
+    rules:
+      - alert: AlwaysFiring
+        expr: vector(1)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Test alert"
+```
+
+### Alertmanager Routing
+
+Prometheus sends alerts to Alertmanager:
+
+```sh
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - "alertmanager-wm:9093"
+```
+
+Alertmanager is responsible for:
+
+- Grouping alerts
+- Deduplicating alerts
+- Routing alerts (email, Slack, etc.)
+
+### Verifying Alert Flow
+
+Prometheus
+
+```sh
+http://localhost:9090/alerts
+```
+
+Alertmanager
+
+```sh
+http://localhost:9093
+```
+
+Alertmanager status in Prometheus
+
+```sh
+Status → Alertmanagers
+```
 
 
 ## Dashboard Overview
@@ -132,6 +220,16 @@ The default dashboard provides:
   - Allows dynamic updates without restarting Prometheus
   - Docs: https://prometheus.io/docs/guides/file-sd/
 
+- `alertmanager/alertmanager.yaml`
+  - Alertmanager configuration
+  - Docs: https://prometheus.io/docs/alerting/latest/configuration/
+
+- `prometheus/rules/*.yaml`
+  - Prometheus rules
+  - Docs: https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/
+  
+    
+
 ### Grafana
 
 - `grafana/provisioning/datasources/prometheus.yml`
@@ -145,4 +243,9 @@ The default dashboard provides:
 - `grafana/dashboards/windows-overview.json`
   - Dashboard definition (panels, queries, layout)
   - Docs: https://grafana.com/docs/grafana/latest/dashboards/json-model/
+
+### windows_exporter
+
+- GitHub: 
+  - https://github.com/prometheus-community/windows_exporter
 

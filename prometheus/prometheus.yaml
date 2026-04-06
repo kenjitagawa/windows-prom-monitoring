@@ -5,11 +5,19 @@ global:
 scrape_configs:
   - job_name: "prometheus"
     static_configs:
-      - targets: 
+      - targets:
           - prometheus-wm:9090
 
-  - job_name: 'windows'
+  - job_name: "windows"
     file_sd_configs:
       - files:
-          - '/etc/prometheus/targets/windows.json'
-    
+          - "/etc/prometheus/targets/windows.json"
+
+rule_files:
+  - "/etc/prometheus/rules/*.yaml" # Load all rule files in the rules directory
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alertmanager-wm:9093
