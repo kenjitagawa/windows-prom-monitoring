@@ -519,7 +519,6 @@
       ],
       "type": "timeseries"
     },
-    ,
     {
       "datasource": {
         "type": "prometheus",
