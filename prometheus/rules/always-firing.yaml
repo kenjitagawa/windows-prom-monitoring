@@ -1,3 +1,4 @@
+# Test rule for Prometheus -> Alertmanager connectivity - remove in production
 groups:
   - name: test-alerts
     rules:
