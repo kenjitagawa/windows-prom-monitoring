@@ -1,12 +1,22 @@
 
 global:
   resolve_timeout: 5m # Wait 5 minutes to receive more alerts before sending an initial notification
+  smtp_smarthost: "SMTP_SMARTHOST"
+  smtp_from: "EMAIL_ADDRESS"
+  smtp_auth_username: "USERNAME"
+  smtp_auth_password: "PASSWORD"
+  smtp_require_tls: true
 
 route:
-  receiver: default
+  receiver: "email-alerts"
   group_wait: 10s # Wait 10 seconds to receive more alerts before sending an initial notification
   group_interval: 30s # Wait 30 seconds between notifications for the same group
   repeat_interval: 4h # Wait 4 hours before sending a repeat notification for the same alert
 
 receivers:
-  - name: default # Default receiver for alerts
+  - name: "email-alerts" # Default receiver for alerts
+    email_configs:
+      - to: "DEST_EMAIL_ADDRESS"
+        send_resolved: true
+
+
