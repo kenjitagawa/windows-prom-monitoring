@@ -8,16 +8,16 @@ groups:
           severity: critical # Alert severity
         annotations:
           summary: "Windows host down" # Alert summary
-          description: "The Windows target {{ $labels.instance }} has been unreachable for more than 2 minutes." # Alert description
+          description: "Host {{ $labels.instance }} in environment {{ $labels.env }} has been down for more than 2 minutes." # Alert description
 
       - alert: WindowsHighCPU # Alert name
-        expr: 100 - (avg by (instance) (rate(windows_cpu_time_total{job="windows",mode="idle"}[5m])) * 100) > 90
+        expr: 100 - (avg by (instance, env) (rate(windows_cpu_time_total{job="windows",mode="idle"}[5m])) * 100) > 90
         for: 5m
         labels:
           severity: warning
         annotations:
           summary: "High CPU usage"
-          description: "CPU usage on {{ $labels.instance }} has been above 90% for 5 minutes."
+          description: "Host {{ $labels.instance }} in environment {{ $labels.env }} has CPU usage above 90% for 5 minutes."
 
       - alert: WindowsHighMemory
         expr: 100 * (1 - (windows_memory_physical_free_bytes{job="windows"} / windows_memory_physical_total_bytes{job="windows"})) > 90
@@ -26,13 +26,13 @@ groups:
           severity: warning
         annotations:
           summary: "High memory usage"
-          description: "Memory usage on {{ $labels.instance }} has been above 90% for 5 minutes."
+          description: "Host {{ $labels.instance }} in environment {{ $labels.env }} has memory usage above 90% for 5 minutes."
 
       - alert: WindowsDiskUsageHigh
-        expr: 100 * (1 - (windows_logical_disk_free_bytes{job="windows",volume!~"HarddiskVolume.*"} / windows_logical_disk_size_bytes{job="windows",volume!~"HarddiskVolume.*"})) > 85
+        expr: 100 * (1 - (windows_logical_disk_free_bytes{job="windows", volume!~"HarddiskVolume.*"} / windows_logical_disk_size_bytes{job="windows", volume!~"HarddiskVolume.*"})) > 85
         for: 10m
         labels:
           severity: warning
         annotations:
           summary: "High disk usage"
-          description: "Disk usage on {{ $labels.instance }} volume {{ $labels.volume }} is above 85%."
+          description: "Host {{ $labels.instance }} in environment {{ $labels.env }} has disk usage above 85% on volume {{ $labels.volume }} for 10 minutes."
