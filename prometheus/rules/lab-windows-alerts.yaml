@@ -1,0 +1,38 @@
+groups:
+  - name: lab-windows-alerts
+    rules:
+      - alert: LabWindowsHostDown # Alert name
+        expr: up{job="windows", env="lab"} == 0 # Alert expression
+        for: 2m # Alert duration -> If the alert is not resolved within 2 minutes, it will be sent to the alertmanager
+        labels:
+          severity: warning # Alert severity
+        annotations:
+          summary: "Windows host down" # Alert summary
+          description: "Host {{ $labels.instance }} in environment {{ $labels.env }} has been down for more than 2 minutes." # Alert description
+
+      - alert: LabWindowsHighCPU # Alert name
+        expr: 100 - (avg by (instance, env) (rate(windows_cpu_time_total{job="windows",env="lab",mode="idle"}[5m])) * 100) > 90
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: "High CPU usage"
+          description: "Host {{ $labels.instance }} in environment {{ $labels.env }} has CPU usage above 90% for 5 minutes."
+
+      - alert: LabWindowsHighMemory
+        expr: 100 * (1 - (windows_memory_physical_free_bytes{job="windows",env="lab"} / windows_memory_physical_total_bytes{job="windows",env="lab"})) > 90
+        for: 5m
+        labels:
+          severity: info
+        annotations:
+          summary: "High memory usage"
+          description: "Host {{ $labels.instance }} in environment {{ $labels.env }} has memory usage above 90% for 5 minutes."
+
+      - alert: LabWindowsDiskUsageHigh
+        expr: 100 * (1 - (windows_logical_disk_free_bytes{job="windows",env="lab", volume!~"HarddiskVolume.*"} / windows_logical_disk_size_bytes{job="windows",env="lab", volume!~"HarddiskVolume.*"})) > 85
+        for: 10m
+        labels:
+          severity: info
+        annotations:
+          summary: "High disk usage"
+          description: "Host {{ $labels.instance }} in environment {{ $labels.env }} has disk usage above 85% on volume {{ $labels.volume }} for 10 minutes."
