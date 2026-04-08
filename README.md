@@ -204,7 +204,10 @@ The services and processes dashboard provides:
 │       └── windows.json
 └── grafana/
     ├── dashboards/
-    │   └── windows-overview.json
+    │   └── windows/
+    │       ├── windows-overview.json
+    │       ├── windows-system-detailed.json
+    │       └── windows-services-and-processes.json
     └── provisioning/
         ├── datasources/
         │   └── prometheus.yaml
