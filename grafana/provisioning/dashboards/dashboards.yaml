@@ -9,4 +9,15 @@ providers:
     updateIntervalSeconds: 10
     allowUiUpdates: true
     options:
-      path: /var/lib/grafana/dashboards # This is the path to the dashboards directory in the container
+      path: /var/lib/grafana/dashboards/windows # This is the path to the dashboards directory in the container
+
+  - name: "System Health"
+    orgId: 1
+    folder: System Health
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /var/lib/grafana/dashboards/system
+    
