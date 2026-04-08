@@ -11,7 +11,7 @@ scrape_configs:
   - job_name: "windows"
     file_sd_configs:
       - files:
-          - "/etc/prometheus/targets/windows.json"
+          - "/etc/prometheus/targets/*.json"
 
 rule_files:
   - "/etc/prometheus/rules/*.yaml" # Load all rule files in the rules directory
