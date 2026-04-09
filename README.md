@@ -184,6 +184,14 @@ The default dashboard provides:
 - Disk I/O
 - Disk usage per volume
 
+The services and processes dashboard provides:
+
+- Total process count
+- Top CPU processes
+- Top memory processes
+- Service state (running/stopped)
+- Filter by service name
+
 
 
 ## Project Structure
@@ -196,7 +204,10 @@ The default dashboard provides:
 │       └── windows.json
 └── grafana/
     ├── dashboards/
-    │   └── windows-overview.json
+    │   └── windows/
+    │       ├── windows-overview.json
+    │       ├── windows-system-detailed.json
+    │       └── windows-services-and-processes.json
     └── provisioning/
         ├── datasources/
         │   └── prometheus.yaml
@@ -240,12 +251,11 @@ The default dashboard provides:
   - Configures Grafana to load dashboards from files
   - Docs: https://grafana.com/docs/grafana/latest/administration/provisioning/#dashboards
 
-- `grafana/dashboards/windows-overview.json`
-  - Dashboard definition (panels, queries, layout)
+- `grafana/dashboards/windows/`
+  - Dashboard definitions (panels, queries, layout)
   - Docs: https://grafana.com/docs/grafana/latest/dashboards/json-model/
 
 ### windows_exporter
 
 - GitHub: 
   - https://github.com/prometheus-community/windows_exporter
-
